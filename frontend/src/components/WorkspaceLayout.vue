@@ -6,6 +6,7 @@ import DashboardView from '../views/DashboardView.vue'
 import ClientsView from '../views/ClientsView.vue'
 import ClaimTypesView from '../views/ClaimTypesView.vue'
 import TiposJuzgado from '../views/TiposJuzgado.vue'
+import TiposSeguimiento from '../views/TiposSeguimiento.vue'
 import SuppliersView from '../views/SuppliersView.vue'
 
 defineProps({ user: Object })
@@ -18,6 +19,7 @@ const sections = [
   { path: '#/clientes', label: 'Clientes', icon: '◎', view: ClientsView },
   { path: '#/tipos-de-demandas', label: 'Tipos de Demandas', icon: '▤', view: ClaimTypesView },
   { path: '#/tipos-de-juzgado', label: 'Tipos de Juzgados', icon: '▤', view: TiposJuzgado },
+  { path: '#/tipos-de-seguimiento', label: 'Tipos de Seguimiento', icon: '▤', view: TiposSeguimiento },
   { path: '#/proveedores', label: 'Proveedores', icon: '□', view: SuppliersView },
 ]
 const hash = ref(window.location.hash)
