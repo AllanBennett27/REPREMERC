@@ -1,0 +1,21 @@
+﻿dialog {
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--ink);
+  background: #fffdf9;
+  box-shadow: 0 1.5rem 4rem #0f1d3560;
+}
+dialog::backdrop { background: #13243ab0; }
+.editor-header, .editor-body, .actions { padding: 1.15rem clamp(1rem, 4vw, 1.65rem); }
+.editor-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; border-bottom: 1px solid var(--line); }
+dialog h2, dialog p { margin: 0; }
+dialog h2 { font-size: clamp(1.3rem, 4vw, 1.65rem); }
+.editor-body { display: grid; gap: .6rem; }
+.actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .65rem; border-top: 1px solid var(--line); background: #f7f4ee; }
+.actions button { width: auto; min-height: 2.75rem; margin: 0; padding: .55rem 1rem; border-radius: .45rem; }
+.cancel, .close { background: white; color: var(--ink); border: 1px solid var(--line); }
+.close { flex: 0 0 2.75rem; height: 2.75rem; border-radius: .5rem; font-size: 1.4rem; }
+.cancel:hover, .close:hover { background: #f3eee5; }

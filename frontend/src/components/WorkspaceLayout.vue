@@ -5,6 +5,7 @@ import MainMenu from './MainMenu.vue'
 import DashboardView from '../views/DashboardView.vue'
 import ClientsView from '../views/ClientsView.vue'
 import ClaimTypesView from '../views/ClaimTypesView.vue'
+import TiposJuzgado from '../views/TiposJuzgado.vue'
 import SuppliersView from '../views/SuppliersView.vue'
 
 defineProps({ user: Object })
@@ -15,7 +16,8 @@ const error = ref('')
 const sections = [
   { path: '#/inicio', label: 'Inicio', icon: '▦', view: DashboardView },
   { path: '#/clientes', label: 'Clientes', icon: '◎', view: ClientsView },
-  { path: '#/tipos-de-demandas', label: 'Tipos de demandas', icon: '▤', view: ClaimTypesView },
+  { path: '#/tipos-de-demandas', label: 'Tipos de Demandas', icon: '▤', view: ClaimTypesView },
+  { path: '#/tipos-de-juzgado', label: 'Tipos de Juzgados', icon: '▤', view: TiposJuzgado },
   { path: '#/proveedores', label: 'Proveedores', icon: '□', view: SuppliersView },
 ]
 const hash = ref(window.location.hash)
