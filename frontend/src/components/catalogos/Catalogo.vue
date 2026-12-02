@@ -6,6 +6,7 @@ import FormularioCatalogo from './FormularioCatalogo.vue'
 const props = defineProps({
   titulo: String, descripcion: String, singular: String, plural: String,
   clave: String, operaciones: Object,
+  textoNuevo: { type: String, default: 'Nuevo Tipo' },
 })
 
 const records = ref([])
@@ -44,7 +45,7 @@ function startDelete(record) {
 }
 
 function mutationMessage(cause, fallback) {
-  if (cause.code === '23503') return 'Este tipo está asociado a otros registros y no se puede eliminar.'
+  if (cause.code === '23503') return 'Este registro está asociado a otros registros y no se puede eliminar.'
   if (cause.code === '42501' || cause.code === 'PGRST116') {
     return 'La operación no se aplicó. Revisa tus permisos o si el registro sigue disponible.'
   }
@@ -90,7 +91,7 @@ async function remove() {
     <div class="catalog">
       <div class="toolbar">
         <button class="primary" type="button"
-          :disabled="loading || Boolean(loadError)" @click="startEdit()">Nuevo Tipo</button>
+          :disabled="loading || Boolean(loadError)" @click="startEdit()">{{ textoNuevo }}</button>
       </div>
 
       <FormularioCatalogo v-if="editor" :record="editor.record" :singular="singular" :busy="busy" :error="error"
