@@ -1,10 +1,9 @@
 ﻿<script setup>
-import RegistrySection from '../components/RegistrySection.vue'
+import Catalogo from '../components/catalogos/Catalogo.vue'
+import { tiposDemanda } from '../services/claimTypes'
 </script>
 
 <template>
-  <RegistrySection title="Tipos de demandas" description="Catálogo de categorías para clasificar los expedientes.">
-    <h2>Catálogo de demandas</h2>
-    <p>La administración de categorías estará disponible al conectar este módulo con Supabase.</p>
-  </RegistrySection>
+  <Catalogo titulo="Tipos de Demanda" descripcion="Catálogo de tipos de demandas que se pueden asociar a los expedientes."
+    singular="tipo de demanda" plural="tipos de demandas" clave="id_tipo_demanda" :operaciones="tiposDemanda" />
 </template>
