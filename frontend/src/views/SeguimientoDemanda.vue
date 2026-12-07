@@ -142,6 +142,8 @@ async function eliminar() {
                 <td>{{ registro.FechaPresentacion }}</td>
                 <td class="cuantia">{{ registro.cliente?.Cuantia == null ? '—' : formatoCuantia.format(registro.cliente.Cuantia) }}</td>
                 <td><div class="acciones">
+                  <a class="comentario" :href="'#/seguimiento-de-demandas/' + registro.id_seguimiento_demanda + '/historial'"
+                    :aria-label="'Comentario de ' + registro.Expediente">Comentario</a>
                   <button type="button" :aria-label="'Editar ' + registro.Expediente" @click="editar(registro)">Editar</button>
                   <button class="borrar" type="button" :aria-label="'Eliminar ' + registro.Expediente"
                     @click="confirmarEliminacion(registro)">Eliminar</button>
@@ -161,6 +163,8 @@ async function eliminar() {
 </template>
 
 <style scoped>
+.comentario { display: inline-block; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .45rem; color: var(--ink); text-decoration: none; background: #f7f4ee; }
+.comentario:hover { background: #eee6d7; }
 .directorio { display: grid; gap: 1rem; }
 .barra, .acciones { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
 .barra { justify-content: space-between; }

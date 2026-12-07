@@ -5,6 +5,7 @@ import { tiposSeguimiento } from './tiposSeguimiento'
 
 const clave = 'id_seguimiento_demanda'
 const columnas = 'id_seguimiento_demanda,id_cliente,id_tipo_juzgado,id_tipo_demanda,id_tipo_seguimiento,Expediente,Juez,FechaPresentacion'
+const relaciones = '(NombreCompleto,DNI,Cuantia),juzgado:TipoJuzgado(Descripcion),demanda:TipoDemanda(Descripcion),seguimiento:TipoSeguimiento(Descripcion)'
 const porPagina = 50
 
 function tabla(nombre = 'SeguimientoDemanda') {
@@ -29,8 +30,7 @@ export async function buscarClientes(texto, signal) {
 export async function listarSeguimientos(pagina, { cliente = '', minimo = '', maximo = '' } = {}) {
   const inicio = pagina * porPagina
   const union = cliente || minimo || maximo ? '!inner' : ''
-  let consulta = tabla().select(columnas + ',cliente:Clientes' + union +
-    '(NombreCompleto,DNI,Cuantia),juzgado:TipoJuzgado(Descripcion),demanda:TipoDemanda(Descripcion),seguimiento:TipoSeguimiento(Descripcion)')
+  let consulta = tabla().select(columnas + ',cliente:Clientes' + union + relaciones)
   if (cliente) {
     const [campo, patron] = filtroCliente(cliente)
     consulta = consulta.ilike('cliente.' + campo, patron)
@@ -41,6 +41,12 @@ export async function listarSeguimientos(pagina, { cliente = '', minimo = '', ma
     .order(clave, { ascending: false }).range(inicio, inicio + porPagina)
   if (error) throw error
   return { registros: data.slice(0, porPagina), haySiguiente: data.length > porPagina }
+}
+
+export async function obtenerSeguimiento(id) {
+  const { data, error } = await tabla().select(columnas + ',cliente:Clientes' + relaciones).eq(clave, id).single()
+  if (error) throw error
+  return data
 }
 
 export async function cargarCatalogos() {

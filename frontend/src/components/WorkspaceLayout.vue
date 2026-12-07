@@ -8,6 +8,7 @@ import ClaimTypesView from '../views/ClaimTypesView.vue'
 import TiposJuzgado from '../views/TiposJuzgado.vue'
 import TiposSeguimiento from '../views/TiposSeguimiento.vue'
 import SeguimientoDemanda from '../views/SeguimientoDemanda.vue'
+import HistorialDemanda from '../views/HistorialDemanda.vue'
 import SuppliersView from '../views/SuppliersView.vue'
 
 defineProps({ user: Object })
@@ -25,7 +26,9 @@ const sections = [
   { path: '#/proveedores', label: 'Proveedores', icon: '□', view: SuppliersView },
 ]
 const hash = ref(window.location.hash)
-const current = computed(() => sections.find(section => section.path === hash.value) ?? sections[0])
+const seguimientoId = computed(() => /^#\/seguimiento-de-demandas\/([1-9]\d*)\/historial$/.exec(hash.value)?.[1])
+const current = computed(() => sections.find(section => section.path ===
+  (seguimientoId.value ? '#/seguimiento-de-demandas' : hash.value)) ?? sections[0])
 
 function syncHashFromLocation() {
   hash.value = window.location.hash
@@ -65,7 +68,8 @@ async function signOut() {
 
       <main class="workspace-content">
         <p v-if="error" class="error" role="alert">{{ error }}</p>
-        <component :is="current.view" />
+        <HistorialDemanda v-if="seguimientoId" :key="seguimientoId" :seguimiento-id="seguimientoId" />
+        <component :is="current.view" v-else />
       </main>
     </div>
   </div>
