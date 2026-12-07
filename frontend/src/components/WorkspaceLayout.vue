@@ -7,6 +7,7 @@ import ClientsView from '../views/ClientsView.vue'
 import ClaimTypesView from '../views/ClaimTypesView.vue'
 import TiposJuzgado from '../views/TiposJuzgado.vue'
 import TiposSeguimiento from '../views/TiposSeguimiento.vue'
+import SeguimientoDemanda from '../views/SeguimientoDemanda.vue'
 import SuppliersView from '../views/SuppliersView.vue'
 
 defineProps({ user: Object })
@@ -17,6 +18,7 @@ const error = ref('')
 const sections = [
   { path: '#/inicio', label: 'Inicio', icon: '▦', view: DashboardView },
   { path: '#/clientes', label: 'Clientes', icon: '◎', view: ClientsView },
+  { path: '#/seguimiento-de-demandas', label: 'Seguimiento de demandas', icon: '▤', view: SeguimientoDemanda },
   { path: '#/tipos-de-demandas', label: 'Tipos de Demandas', icon: '▤', view: ClaimTypesView },
   { path: '#/tipos-de-juzgado', label: 'Tipos de Juzgados', icon: '▤', view: TiposJuzgado },
   { path: '#/tipos-de-seguimiento', label: 'Tipos de Seguimiento', icon: '▤', view: TiposSeguimiento },

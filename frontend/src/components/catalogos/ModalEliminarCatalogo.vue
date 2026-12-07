@@ -1,7 +1,7 @@
 ﻿<script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 
-const props = defineProps({ description: String, singular: String, busy: Boolean, error: String })
+const props = defineProps({ description: String, singular: String, busy: Boolean, error: String, origen: { type: String, default: 'del catálogo' } })
 const emit = defineEmits(['confirm', 'cancel'])
 const dialog = ref(null)
 
@@ -21,7 +21,7 @@ function cancel() {
       <button class="close" type="button" aria-label="Cerrar" :disabled="busy" @click="cancel">×</button>
     </header>
     <div class="editor-body">
-      <p id="claim-delete-description">¿Quieres eliminar «{{ description }}» del catálogo?</p>
+      <p id="claim-delete-description">¿Quieres eliminar «{{ description }}» {{ origen }}?</p>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
     </div>
     <footer class="actions">
@@ -39,4 +39,3 @@ function cancel() {
 .danger { border: 1px solid #9a3030; color: white; background: #9a3030; font-weight: 650; }
 .danger:hover:enabled { background: #7e2222; }
 </style>
-
