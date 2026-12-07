@@ -1,5 +1,6 @@
 ﻿<script setup>
 import { reactive, ref } from 'vue'
+import { prepararFiltrosSeguimiento } from '../../lib/prepararFiltrosSeguimiento'
 
 defineProps({ ocupado: Boolean })
 const emitir = defineEmits(['aplicar'])
@@ -7,19 +8,9 @@ const datos = reactive({ cliente: '', minimo: '', maximo: '' })
 const error = ref('')
 
 function aplicar() {
-  error.value = ''
-  const minimo = datos.minimo.trim().replace(',', '.')
-  const maximo = datos.maximo.trim().replace(',', '.')
-  const formato = /^-?\d{1,13}(\.\d{1,2})?$/
-  if ([minimo, maximo].some(valor => valor && !formato.test(valor))) {
-    error.value = 'Escribe una cuantía válida con hasta dos decimales.'
-    return
-  }
-  if (minimo && maximo && Number(minimo) > Number(maximo)) {
-    error.value = 'La cuantía mínima debe ser menor o igual a la máxima.'
-    return
-  }
-  emitir('aplicar', { cliente: datos.cliente.trim(), minimo, maximo })
+  const resultado = prepararFiltrosSeguimiento(datos)
+  error.value = resultado.error
+  if (resultado.filtros) emitir('aplicar', resultado.filtros)
 }
 
 function limpiar() {
