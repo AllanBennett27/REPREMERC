@@ -18,13 +18,20 @@ const error = ref('')
 
 const sections = [
   { path: '#/inicio', label: 'Inicio', icon: '▦', view: DashboardView },
-  { path: '#/clientes', label: 'Clientes', icon: '◎', view: ClientsView },
-  { path: '#/seguimiento-de-demandas', label: 'Seguimiento de demandas', icon: '▤', view: SeguimientoDemanda },
-  { path: '#/tipos-de-demandas', label: 'Tipos de Demandas', icon: '▤', view: ClaimTypesView },
-  { path: '#/tipos-de-juzgado', label: 'Tipos de Juzgados', icon: '▤', view: TiposJuzgado },
-  { path: '#/tipos-de-seguimiento', label: 'Tipos de Seguimiento', icon: '▤', view: TiposSeguimiento },
-  { path: '#/proveedores', label: 'Proveedores', icon: '□', view: SuppliersView },
+  { path: '#/clientes', label: 'Clientes', icon: '◎', view: ClientsView,
+    description: 'Consulta y administra el directorio de clientes del bufete.' },
+  { path: '#/seguimiento-de-demandas', label: 'Seguimiento de demandas', icon: '▤', view: SeguimientoDemanda,
+    description: 'Consulta expedientes, actualiza su estado y registra comentarios.' },
+  { path: '#/tipos-de-demandas', label: 'Tipos de Demandas', icon: '▤', view: ClaimTypesView,
+    description: 'Administra las categorías que clasifican las demandas.' },
+  { path: '#/tipos-de-juzgado', label: 'Tipos de Juzgados', icon: '▤', view: TiposJuzgado,
+    description: 'Administra el catálogo de tipos de juzgados.' },
+  { path: '#/tipos-de-seguimiento', label: 'Tipos de Seguimiento', icon: '▤', view: TiposSeguimiento,
+    description: 'Administra los estados disponibles para el seguimiento.' },
+  { path: '#/proveedores', label: 'Proveedores', icon: '□', view: SuppliersView,
+    description: 'Consulta y administra el directorio de proveedores.' },
 ]
+const accesosPanel = sections.filter(section => section.description)
 const hash = ref(window.location.hash)
 const seguimientoId = computed(() => /^#\/seguimiento-de-demandas\/([1-9]\d*)\/historial$/.exec(hash.value)?.[1])
 const current = computed(() => sections.find(section => section.path ===
@@ -69,6 +76,7 @@ async function signOut() {
       <main class="workspace-content">
         <p v-if="error" class="error" role="alert">{{ error }}</p>
         <HistorialDemanda v-if="seguimientoId" :key="seguimientoId" :seguimiento-id="seguimientoId" />
+        <DashboardView v-else-if="current.view === DashboardView" :accesos="accesosPanel" />
         <component :is="current.view" v-else />
       </main>
     </div>
