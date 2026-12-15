@@ -1,5 +1,6 @@
 ﻿<script setup>
 import { onMounted, ref } from 'vue'
+import TablaDesplazable from '../components/TablaDesplazable.vue'
 import RegistrySection from '../components/RegistrySection.vue'
 import FiltrosSeguimiento from '../components/seguimiento/FiltrosSeguimiento.vue'
 import FormularioSeguimiento from '../components/seguimiento/FormularioSeguimiento.vue'
@@ -44,7 +45,7 @@ function filtrar(valores) {
   filtros.value = valores
   pagina.value = 0
   aviso.value = ''
-  cargar()
+  void cargar()
 }
 
 function editar(registro = null) {
@@ -126,7 +127,7 @@ async function eliminar() {
       </div>
       <p v-else-if="!registros.length">{{ Object.values(filtros).some(Boolean) ? 'No hay seguimientos para esa búsqueda.' : 'No hay seguimientos disponibles.' }}</p>
       <template v-else>
-        <div class="tabla" tabindex="0" role="region" aria-label="Listado de seguimientos">
+        <TablaDesplazable etiqueta="Listado de seguimientos">
           <table aria-label="Seguimiento de demandas">
             <thead>
               <tr><th scope="col">Expediente</th><th scope="col">Cliente</th><th scope="col">Demanda</th><th scope="col">Juzgado</th>
@@ -151,7 +152,7 @@ async function eliminar() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TablaDesplazable>
         <nav v-if="pagina > 0 || haySiguiente" class="acciones" aria-label="Páginas de seguimientos">
           <button type="button" :disabled="pagina === 0" @click="cargar(pagina - 1)">Anterior</button>
           <span>Página {{ pagina + 1 }}</span>
@@ -175,7 +176,6 @@ button { padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .4
 button:not(.primary) { background: white; color: var(--ink); }
 button:not(.primary):hover:enabled { background: #f3eee5; }
 button.borrar { color: #922d2d; }
-.tabla { overflow-x: auto; border: 1px solid var(--line); border-radius: .75rem; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 th, td { padding: .8rem; }
 thead { background: #f1ece2; }

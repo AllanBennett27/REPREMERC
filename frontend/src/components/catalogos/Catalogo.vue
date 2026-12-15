@@ -1,5 +1,6 @@
-<script setup>
+﻿<script setup>
 import { onMounted, ref } from 'vue'
+import TablaDesplazable from '../TablaDesplazable.vue'
 import RegistrySection from '../RegistrySection.vue'
 import ModalEliminarCatalogo from './ModalEliminarCatalogo.vue'
 import FormularioCatalogo from './FormularioCatalogo.vue'
@@ -107,7 +108,7 @@ async function remove() {
         <button type="button" @click="load">Reintentar</button>
       </div>
       <p v-else-if="!records.length">No hay {{ plural }} disponibles.</p>
-      <div v-else class="table-scroll" tabindex="0" role="region" :aria-label="'Listado de ' + plural">
+      <TablaDesplazable v-else :etiqueta="'Listado de ' + plural">
         <table :aria-label="titulo">
           <thead><tr><th scope="col">Descripción</th><th scope="col">Acciones</th></tr></thead>
           <tbody>
@@ -124,7 +125,7 @@ async function remove() {
             </tr>
           </tbody>
         </table>
-      </div>
+      </TablaDesplazable>
     </div>
   </RegistrySection>
 </template>
@@ -139,7 +140,6 @@ async function remove() {
 button { padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .45rem; background: white; color: var(--ink); }
 button:disabled { cursor: default; }
 button:not(.primary):hover { background: #f3eee5; }
-.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .75rem; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 th, td { padding: .85rem clamp(.6rem, 2vw, 1.1rem); }
 th { background: #f1ece2; color: var(--ink); font-size: .85rem; }

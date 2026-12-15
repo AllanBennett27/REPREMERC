@@ -62,8 +62,6 @@
 
 .access-main { display: grid; place-items: center; padding: clamp(1.5rem, 5vw, 3.5rem); }
 .access-content { width: min(100%, 25rem); }
-.access-content :slotted(h1) { font-size: clamp(2.1rem, 4vw, 3.25rem); }
-.access-content :slotted(.intro) { line-height: 1.55; }
 
 @media (max-width: 680px) {
   .access-shell { grid-template-columns: minmax(0, 1fr); min-height: auto; }
@@ -72,4 +70,9 @@
   .brand-copy p { margin-top: .55rem; }
   .access-main { padding-block: 2rem; }
 }
+</style>
+
+<style>
+.access-content > h1 { font-size: clamp(2.1rem, 4vw, 3.25rem); }
+.access-content > .intro { line-height: 1.55; }
 </style>

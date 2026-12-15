@@ -1,5 +1,6 @@
 ﻿<script setup>
 import { onMounted, ref } from 'vue'
+import TablaDesplazable from '../components/TablaDesplazable.vue'
 import RegistrySection from '../components/RegistrySection.vue'
 import FiltrosClientes from '../components/clientes/FiltrosClientes.vue'
 import FormularioCliente from '../components/clientes/FormularioCliente.vue'
@@ -43,7 +44,7 @@ function aplicarFiltros(valores) {
   filtros.value = valores
   aviso.value = ''
   pagina.value = 0
-  cargar()
+  void cargar()
 }
 
 function editar(cliente = null) {
@@ -128,7 +129,7 @@ async function eliminar() {
       </div>
       <p v-else-if="!clientes.length">{{ Object.values(filtros).some(valor => valor.trim()) ? 'No hay clientes que coincidan con los filtros.' : 'No hay clientes disponibles.' }}</p>
       <template v-else>
-        <div class="tabla" tabindex="0" role="region" aria-label="Directorio de clientes">
+        <TablaDesplazable etiqueta="Directorio de clientes">
           <table aria-label="Clientes">
             <thead>
               <tr><th scope="col">Nombre</th><th scope="col">DNI</th><th scope="col">Teléfono</th><th scope="col">Ciudad</th><th scope="col">Acciones</th></tr>
@@ -149,7 +150,7 @@ async function eliminar() {
               </tr>
             </tbody>
           </table>
-        </div>
+        </TablaDesplazable>
         <nav v-if="pagina > 0 || haySiguiente" class="acciones" aria-label="Páginas de clientes">
           <button type="button" :disabled="pagina === 0" @click="cargar(pagina - 1)">Anterior</button>
           <span>Página {{ pagina + 1 }}</span>
@@ -170,7 +171,6 @@ button { padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .4
 button:not(.primary) { background: white; color: var(--ink); }
 button:not(.primary):hover:enabled { background: #f3eee5; }
 button.borrar { color: #922d2d; }
-.tabla { overflow-x: auto; border: 1px solid var(--line); border-radius: .75rem; }
 table { width: 100%; border-collapse: collapse; text-align: left; }
 th, td { padding: .8rem; }
 thead { background: #f1ece2; }
