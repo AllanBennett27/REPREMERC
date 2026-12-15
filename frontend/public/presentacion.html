@@ -1,72 +1,170 @@
 <!doctype html>
 <html lang="es-HN">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="verification" content="LEARN-CAP-43765146">
-    <meta name="description" content="Presentación y manual de uso de REPREMERC, el sistema que organiza clientes y seguimientos de demandas del bufete.">
-    <title>REPREMERC | Presentación y manual de uso</title>
-  </head>
-  <body>
-    <header>
-      <h1>El historial de cada demanda, en un solo lugar</h1>
-      <p>REPREMERC reúne el directorio de clientes, el seguimiento de expedientes y los comentarios de cada gestión para que el equipo del bufete sepa qué cambió y cuándo.</p>
-      <p><a href="https://repremerc.vercel.app/">Abrir REPREMERC</a></p>
-      <p><a href="https://github.com/AllanBennett27/REPREMERC">Ver repositorio</a></p>
-    </header>
-    <main>
-      <section id="problema">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="verification" content="LEARN-CAP-43765146">
+  <meta name="description" content="Presentación y manual de uso de REPREMERC, el sistema que organiza clientes y seguimientos de demandas del bufete.">
+  <meta name="theme-color" content="#13243a">
+  <title>REPREMERC | Presentación y manual de uso</title>
+  <style>
+    :root { color-scheme: light; --ink: #13243a; --muted: #4f5d6a; --paper: #f5f2eb; --line: #e2d9c9; --gold: #e6c183; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 1rem/1.65 system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+    a { color: inherit; text-underline-offset: .2em; }
+    a:focus-visible { outline: 3px solid #a57226; outline-offset: 4px; }
+    h1, h2, h3 { margin: 0; font-family: Georgia, serif; font-weight: 400; line-height: 1.08; }
+    h1 { font-size: clamp(2.9rem, 7vw, 5.6rem); letter-spacing: -.055em; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.33rem; }
+    p { margin: .75rem 0 0; }
+    .envoltura { width: min(72rem, 100% - 2rem); margin-inline: auto; }
+    .portada { background: var(--ink); color: #fffaf0; }
+    .barra { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .9rem; padding-block: 1.15rem; border-bottom: 1px solid #fff3; }
+    .marca { display: inline-flex; align-items: center; gap: .65rem; font-size: .84rem; font-weight: 750; letter-spacing: .13em; }
+    .monograma { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1px solid var(--gold); color: var(--gold); font: 1.25rem Georgia, serif; }
+    nav { display: flex; gap: .4rem 1rem; flex-wrap: wrap; }
+    nav a { font-size: .87rem; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 4rem); padding-block: clamp(2.2rem, 6vw, 5.4rem); }
+    .hero p { max-width: 32rem; color: #e2e8ef; font-size: 1.08rem; }
+    .botones { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.35rem; }
+    .boton { display: inline-block; padding: .55rem 1rem; border: 1px solid #e6c183; border-radius: .4rem; text-decoration: none; color: var(--ink); background: var(--gold); font-weight: 700; }
+    .boton.secundario { color: #fffaf0; background: transparent; }
+    .boton:hover { filter: brightness(1.08); }
+    section { scroll-margin-top: 1rem; }
+    main { padding-block: clamp(1.5rem, 5vw, 3.5rem); display: grid; gap: 1rem; }
+    .rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .panel { min-width: 0; padding: clamp(1.15rem, 4vw, 2rem); border: 1px solid var(--line); border-radius: .7rem; background: #fffdf8; }
+    .panel h2::before { content: ""; display: block; width: 2rem; height: 3px; margin-bottom: .65rem; background: #ad7940; }
+    .panel p, .panel li { color: var(--muted); }
+    figure { margin: 0; min-width: 0; }
+    .panel figure { margin-top: 1.15rem; }
+    figure img { display: block; width: 100%; height: auto; }
+    figcaption { margin-top: .45rem; font-size: .83rem; color: var(--muted); }
+    .hero figcaption { color: #d1dae3; }
+    .modulos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: 1rem; }
+    .modulos article { padding: 1rem; border-radius: .5rem; background: var(--paper); }
+    ol { padding-left: 1.5rem; }
+    ol li { padding-left: .25rem; margin-top: .75rem; }
+    li strong, .panel p strong { color: var(--ink); }
+    .codigo { display: inline-block; max-width: 100%; overflow-wrap: anywhere; padding: .25rem .5rem; border-radius: .3rem; background: #eee5d5; color: var(--ink); }
+    footer { padding: 1.1rem 0 2rem; font-size: .9rem; color: var(--muted); }
+    @media (max-width: 750px) { .hero, .rejilla { grid-template-columns: minmax(0, 1fr); } .modulos { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="portada">
+    <div class="envoltura barra">
+      <div class="marca"><span class="monograma" aria-hidden="true">R</span> REPREMERC</div>
+      <nav aria-label="Secciones de la presentación">
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#manual">Manual de uso</a>
+      </nav>
+    </div>
+    <div class="envoltura hero">
+      <div>
+        <h1>El historial de cada demanda, en un solo lugar</h1>
+        <p>REPREMERC reúne el directorio de clientes, el seguimiento de expedientes y los comentarios de cada gestión para que el equipo del bufete sepa qué cambió y cuándo.</p>
+        <div class="botones">
+          <a class="boton" href="https://repremerc.vercel.app/">Abrir REPREMERC</a>
+          <a class="boton secundario" href="https://github.com/AllanBennett27/REPREMERC">Ver repositorio</a>
+        </div>
+      </div>
+      <figure>
+        <img width="480" height="324" alt="Ilustración de un expediente de ejemplo con estado e historial"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMzI0Ij4KICAgICAgICAgIDxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iMzI0IiByeD0iMTYiIGZpbGw9IiMyMjM3NGUiLz4KICAgICAgICAgIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSIyNzYiIHJ4PSIxNCIgZmlsbD0iI2ZmZmFmMCIvPgogICAgICAgICAgPHBhdGggZD0iTTI0IDc0aDQzMiIgc3Ryb2tlPSIjZTJkOWM5Ii8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjQ5IiByPSI1IiBmaWxsPSIjYWQ3OTQwIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI0OSIgcj0iNSIgZmlsbD0iI2QwYjE3ZSIvPgogICAgICAgICAgPHRleHQgeD0iODMiIHk9IjU0IiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNGY1ZDZhIj5TZWd1aW1pZW50byBkZSBkZW1hbmRhczwvdGV4dD4KICAgICAgICAgIDx0ZXh0IHg9IjQ4IiB5PSIxMTMiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMTMyNDNhIj5FeHBlZGllbnRlIGRlIGVqZW1wbG88L3RleHQ+CiAgICAgICAgICA8cmVjdCB4PSI0OCIgeT0iMTMyIiB3aWR0aD0iMTA2IiBoZWlnaHQ9IjMwIiByeD0iNyIgZmlsbD0iI2VlZTVkNSIvPgogICAgICAgICAgPHRleHQgeD0iNjMiIHk9IjE1MiIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzY1NDQxNyI+RW4gdHLDoW1pdGU8L3RleHQ+CiAgICAgICAgICA8cGF0aCBkPSJNNTQgMTgydjc3IiBzdHJva2U9IiNhZDc5NDAiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICAgICAgPGNpcmNsZSBjeD0iNTQiIGN5PSIxOTciIHI9IjUiIGZpbGw9IiNhZDc5NDAiLz48Y2lyY2xlIGN4PSI1NCIgY3k9IjI0OSIgcj0iNSIgZmlsbD0iI2FkNzk0MCIvPgogICAgICAgICAgPHRleHQgeD0iNzIiIHk9IjIwMSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzEzMjQzYSI+U2UgcmVnaXN0csOzIHVuYSBhY3R1YWxpemFjacOzbjwvdGV4dD4KICAgICAgICAgIDx0ZXh0IHg9IjcyIiB5PSIyNTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMxMzI0M2EiPlNlIGNyZcOzIGVsIHNlZ3VpbWllbnRvPC90ZXh0PgogICAgICAgIDwvc3ZnPg==">
+        <figcaption>Ilustración del flujo de expediente con datos ficticios.</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main class="envoltura">
+    <div class="rejilla">
+      <section class="panel" id="problema">
         <h2>Problema</h2>
         <p>Cuando un bufete consulta información repartida entre hojas de cálculo, mensajes y notas, encontrar la última actuación de una demanda exige revisar varias fuentes. Un nombre repetido puede llevar al expediente equivocado y una nota aislada puede perder su contexto. El problema se vuelve más visible cuando otra persona retoma un asunto y necesita saber cuál es su estado actual, qué se hizo antes y dónde quedó registrada la última gestión.</p>
         <p>También hay un reto de acceso. El personal necesita encontrar información para trabajar, y los datos de clientes y expedientes deben quedar disponibles según los permisos asignados. Un registro útil requiere tanto organización como control sobre quién lo consulta o modifica.</p>
       </section>
-      <section id="solucion">
+      <section class="panel" id="solucion">
         <h2>Solución</h2>
         <p>REPREMERC vincula cada seguimiento con un cliente del directorio y con catálogos de demandas, juzgados y estados. El equipo puede buscar por nombre o DNI, abrir el expediente correspondiente y revisar sus datos junto con los comentarios anteriores. Al registrar un comentario, el sistema asigna la fecha y guarda el estado elegido en la misma operación.</p>
         <p>El panel principal ofrece accesos a los módulos disponibles. En celulares, el menú se puede plegar para dejar más espacio al contenido. Si se pierde internet después de una visita previa, se muestra una pantalla que explica la desconexión y permite reintentar. Las operaciones con datos del bufete se realizan cuando hay conexión.</p>
       </section>
-      <section id="funcionalidades">
-        <h2>Funcionalidades</h2>
-        <h3>Directorio de clientes</h3>
-        <p>Registra y actualiza los datos del cliente. El selector permite buscar una ciudad o departamento desde el formulario. El directorio admite filtros combinables por nombre, DNI, teléfono, código de cliente y ciudad, aplicados antes de paginar los resultados.</p>
-        <h3>Seguimiento e historial</h3>
-        <p>Relaciona un expediente con un cliente, la fecha de presentación y sus catálogos. El listado permite buscar por cliente y filtrar por rango de cuantía registrada en su ficha. Desde Comentario puedes revisar el historial y guardar una actualización de estado.</p>
-        <h3>Catálogos y proveedores</h3>
-        <p>Mantén los tipos de demanda, juzgado y seguimiento, además del directorio de proveedores. Los formularios usan modales para altas y cambios. Las acciones de eliminación piden confirmación y la base de datos protege los registros que tienen referencias asociadas.</p>
-      </section>
-      <section id="arquitectura">
+    </div>
+
+    <section class="panel" id="funcionalidades">
+      <h2>Funcionalidades</h2>
+      <div class="modulos">
+        <article>
+          <h3>Directorio de clientes</h3>
+          <p>Registra y actualiza los datos del cliente. El selector permite buscar una ciudad o departamento desde el formulario. El directorio admite filtros combinables por nombre, DNI, teléfono, código de cliente y ciudad, aplicados antes de paginar los resultados.</p>
+        </article>
+        <article>
+          <h3>Seguimiento e historial</h3>
+          <p>Relaciona un expediente con un cliente, la fecha de presentación y sus catálogos. El listado permite buscar por cliente y filtrar por rango de cuantía registrada en su ficha. Desde Comentario puedes revisar el historial y guardar una actualización de estado.</p>
+        </article>
+        <article>
+          <h3>Catálogos y proveedores</h3>
+          <p>Mantén los tipos de demanda, juzgado y seguimiento, además del directorio de proveedores. Los formularios usan modales para altas y cambios. Las acciones de eliminación piden confirmación y la base de datos protege los registros que tienen referencias asociadas.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="rejilla">
+      <section class="panel" id="arquitectura">
         <h2>Arquitectura</h2>
         <p>Las vistas y formularios de Vue reciben las acciones del usuario. Los servicios de datos preparan las consultas y llaman a Supabase con la sesión de la cuenta. PostgreSQL guarda la información y aplica las relaciones, validaciones y políticas de seguridad por filas. El control de permisos se aplica en la base de datos.</p>
         <p>El historial usa una función de PostgreSQL para actualizar el estado y agregar el comentario en una transacción. Esto evita un cambio de estado sin su comentario cuando falla una de las operaciones.</p>
+        <figure>
+          <img width="440" height="118" alt="El navegador Vue se conecta a Supabase, que consulta PostgreSQL"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMTE4Ij4KICAgICAgICAgICAgPHJlY3QgeD0iMiIgeT0iMjciIHdpZHRoPSIxMjIiIGhlaWdodD0iNjQiIHJ4PSIxMCIgZmlsbD0iIzEzMjQzYSIvPgogICAgICAgICAgICA8cmVjdCB4PSIxNTkiIHk9IjI3IiB3aWR0aD0iMTIyIiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiNlZWU1ZDUiLz4KICAgICAgICAgICAgPHJlY3QgeD0iMzE2IiB5PSIyNyIgd2lkdGg9IjEyMiIgaGVpZ2h0PSI2NCIgcng9IjEwIiBmaWxsPSIjMTMyNDNhIi8+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMjYgNTloMjZtLTctNiA3IDYtNyA2bTEzOC02aDI2bS03LTYgNyA2LTcgNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGY2MjJiIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgICAgICAgPGcgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CiAgICAgICAgICAgICAgPHRleHQgeD0iNjMiIHk9IjY0IiBmaWxsPSIjZmZmYWYwIj5WdWU8L3RleHQ+CiAgICAgICAgICAgICAgPHRleHQgeD0iMjIwIiB5PSI2NCIgZmlsbD0iIzEzMjQzYSI+U3VwYWJhc2U8L3RleHQ+CiAgICAgICAgICAgICAgPHRleHQgeD0iMzc3IiB5PSI2NCIgZmlsbD0iI2ZmZmFmMCI+UG9zdGdyZVNRTDwvdGV4dD4KICAgICAgICAgICAgPC9nPgogICAgICAgICAgPC9zdmc+">
+          <figcaption>La aplicación consulta Supabase; PostgreSQL aplica las reglas de datos.</figcaption>
+        </figure>
       </section>
-      <section id="tecnologias">
+      <section class="panel" id="tecnologias">
         <h2>Tecnologías</h2>
         <p><strong>Vue 3</strong> organiza las vistas en componentes y <strong>Vite</strong> compila la aplicación para publicarla. El código separa pantallas, formularios y servicios para que una regla de datos pueda revisarse sin recorrer toda la interfaz.</p>
         <p><strong>Supabase Auth</strong> gestiona el acceso mediante correo y contraseña. El equipo administra las invitaciones y utiliza permisos por rol para controlar las operaciones. <strong>PostgreSQL</strong> conserva el directorio, los catálogos y el historial.</p>
         <p><strong>Vercel</strong> sirve el frontend. <strong>GitHub Actions</strong> instala las dependencias, ejecuta las pruebas y compila el código. La aplicación incluye un <strong>service worker</strong> que conserva la pantalla pública de desconexión para mostrarla cuando falla la navegación.</p>
       </section>
-      <section id="manual">
-        <h2>Manual de uso paso a paso</h2>
-        <p><strong>Ingresa con tu cuenta.</strong> Abre REPREMERC y escribe el correo y la contraseña del bufete. Si recibiste una invitación, abre el enlace del correo y define la contraseña antes de usar tu cuenta.</p>
-        <p><strong>Localiza o agrega al cliente.</strong> En Clientes, busca por DNI o nombre. Si necesitas registrar a una persona y tienes permiso, pulsa Nuevo cliente. Completa los campos obligatorios y escribe en Ciudad para seleccionar una opción del catálogo.</p>
-        <p><strong>Registra el seguimiento.</strong> En Seguimiento de demandas, pulsa Nuevo seguimiento. Escribe parte del nombre o DNI en el selector y elige al cliente. Completa el expediente, la fecha de presentación y los tipos de demanda, juzgado y seguimiento.</p>
-        <p><strong>Encuentra el expediente.</strong> Usa los filtros de cliente y cuantía en el listado. Revisa el número de expediente y el nombre del cliente antes de abrir el historial, especialmente cuando varios asuntos corresponden a la misma persona.</p>
-        <p><strong>Documenta la actualización.</strong> Pulsa Comentario en la fila del expediente. Revisa los datos de solo lectura, selecciona el estado y escribe un comentario. Al guardar, verás la entrada con su fecha y podrás volver a consultar las notas anteriores.</p>
-        <p><strong>Cierra la sesión.</strong> Cuando termines de trabajar, usa Cerrar sesión. Si se pierde la red, vuelve a conectarte y usa Reintentar conexión desde la pantalla de desconexión.</p>
-        <p><strong>Ejemplo de una actualización.</strong> Si el juzgado comunica una nueva actuación, abre Seguimiento de demandas y filtra por el nombre del cliente. Compara el número de expediente de la comunicación con el del listado. En Comentario, lee las anotaciones anteriores para confirmar el contexto, elige el estado que corresponda y escribe qué se recibió y qué acción queda pendiente. Después de guardar, comprueba que la entrada nueva aparezca al inicio del historial. Ese comentario permitirá que otra persona del equipo retome el expediente y entienda la actualización.</p>
-        <p><strong>Ejemplo para distinguir registros parecidos.</strong> Si la búsqueda devuelve dos clientes con nombres similares, usa el DNI para identificar a la persona correcta. Si el cliente tiene varios seguimientos, revisa el expediente y la fecha de presentación antes de entrar a su historial. En el formulario de un cliente, si dos ciudades tienen nombres parecidos, usa el departamento que aparece junto a cada opción para elegir la ubicación correcta. Estas comprobaciones reducen el riesgo de registrar una actuación en el expediente equivocado o asociar una ciudad incorrecta al cliente.</p>
-      </section>
-      <section id="cliente">
+    </div>
+
+    <section class="panel" id="manual">
+      <h2>Manual de uso paso a paso</h2>
+      <figure>
+        <img width="630" height="82" alt="Secuencia de trabajo: ingresar, buscar cliente, abrir seguimiento y registrar comentario"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MzAgODIiPgogICAgICAgICAgPHJlY3Qgd2lkdGg9IjYzMCIgaGVpZ2h0PSI4MiIgcng9IjEwIiBmaWxsPSIjZWVlNWQ1Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNNzUgMjZoNDgwIiBzdHJva2U9IiNhZDc5NDAiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICAgICAgPGcgZmlsbD0iIzEzMjQzYSI+PGNpcmNsZSBjeD0iNzUiIGN5PSIyNiIgcj0iMTIiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIyNiIgcj0iMTIiLz48Y2lyY2xlIGN4PSIzOTUiIGN5PSIyNiIgcj0iMTIiLz48Y2lyY2xlIGN4PSI1NTUiIGN5PSIyNiIgcj0iMTIiLz48L2c+CiAgICAgICAgICA8ZyBmaWxsPSIjMTMyNDNhIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KICAgICAgICAgICAgPHRleHQgeD0iNzUiIHk9IjYyIj5JbmdyZXNhcjwvdGV4dD48dGV4dCB4PSIyMzUiIHk9IjYyIj5CdXNjYXIgY2xpZW50ZTwvdGV4dD4KICAgICAgICAgICAgPHRleHQgeD0iMzk1IiB5PSI2MiI+QWJyaXIgc2VndWltaWVudG88L3RleHQ+PHRleHQgeD0iNTU1IiB5PSI2MiI+Q29tZW50YXI8L3RleHQ+CiAgICAgICAgICA8L2c+CiAgICAgICAgPC9zdmc+">
+        <figcaption>Recorrido habitual desde el acceso hasta la actualización del expediente.</figcaption>
+      </figure>
+      <ol>
+        <li><p><strong>Ingresa con tu cuenta.</strong> Abre REPREMERC y escribe el correo y la contraseña del bufete. Si recibiste una invitación, abre el enlace del correo y define la contraseña antes de usar tu cuenta.</p></li>
+        <li><p><strong>Localiza o agrega al cliente.</strong> En Clientes, busca por DNI o nombre. Si necesitas registrar a una persona y tienes permiso, pulsa Nuevo cliente. Completa los campos obligatorios y escribe en Ciudad para seleccionar una opción del catálogo.</p></li>
+        <li><p><strong>Registra el seguimiento.</strong> En Seguimiento de demandas, pulsa Nuevo seguimiento. Escribe parte del nombre o DNI en el selector y elige al cliente. Completa el expediente, la fecha de presentación y los tipos de demanda, juzgado y seguimiento.</p></li>
+        <li><p><strong>Encuentra el expediente.</strong> Usa los filtros de cliente y cuantía en el listado. Revisa el número de expediente y el nombre del cliente antes de abrir el historial, especialmente cuando varios asuntos corresponden a la misma persona.</p></li>
+        <li><p><strong>Documenta la actualización.</strong> Pulsa Comentario en la fila del expediente. Revisa los datos de solo lectura, selecciona el estado y escribe un comentario. Al guardar, verás la entrada con su fecha y podrás volver a consultar las notas anteriores.</p></li>
+        <li><p><strong>Cierra la sesión.</strong> Cuando termines de trabajar, usa Cerrar sesión. Si se pierde la red, vuelve a conectarte y usa Reintentar conexión desde la pantalla de desconexión.</p></li>
+      </ol>
+      <p><strong>Ejemplo de una actualización.</strong> Si el juzgado comunica una nueva actuación, abre Seguimiento de demandas y filtra por el nombre del cliente. Compara el número de expediente de la comunicación con el del listado. En Comentario, lee las anotaciones anteriores para confirmar el contexto, elige el estado que corresponda y escribe qué se recibió y qué acción queda pendiente. Después de guardar, comprueba que la entrada nueva aparezca al inicio del historial. Ese comentario permitirá que otra persona del equipo retome el expediente y entienda la actualización.</p>
+      <p><strong>Ejemplo para distinguir registros parecidos.</strong> Si la búsqueda devuelve dos clientes con nombres similares, usa el DNI para identificar a la persona correcta. Si el cliente tiene varios seguimientos, revisa el expediente y la fecha de presentación antes de entrar a su historial. En el formulario de un cliente, si dos ciudades tienen nombres parecidos, usa el departamento que aparece junto a cada opción para elegir la ubicación correcta. Estas comprobaciones reducen el riesgo de registrar una actuación en el expediente equivocado o asociar una ciudad incorrecta al cliente.</p>
+    </section>
+
+    <div class="rejilla">
+      <section class="panel" id="cliente">
         <h2>Cliente</h2>
         <p>REPREMERC está dirigido al <strong>bufete de abogados</strong> y a su equipo de trabajo. El personal autorizado registra clientes y consulta expedientes. La persona administradora incorpora usuarios por invitación y decide qué permisos asignar a cada cuenta.</p>
         <p>El valor para el bufete está en poder retomar un expediente con contexto. La persona que recibe el asunto puede identificar al cliente, consultar el estado y leer las actuaciones registradas antes de continuar el trabajo.</p>
       </section>
-      <section id="autor">
+      <section class="panel" id="autor">
         <h2>Autor</h2>
         <p><strong>Allan Bennett</strong>, autor de REPREMERC y responsable del repositorio <a href="https://github.com/AllanBennett27/REPREMERC">AllanBennett27/REPREMERC</a>. El proyecto se desarrolló en Ingeniería de Software II con entregas sobre arquitectura, pruebas, cobertura, seguridad y funcionamiento sin conexión.</p>
         <p>El repositorio reúne las decisiones de arquitectura y el código de la aplicación. La aplicación se puede abrir en <a href="https://repremerc.vercel.app/">el sitio publicado de REPREMERC</a>.</p>
-        <p><strong>Código de verificación:</strong> <code>LEARN-CAP-43765146</code></p>
+        <p><strong>Código de verificación:</strong> <code class="codigo">LEARN-CAP-43765146</code></p>
       </section>
-    </main>
-  </body>
+    </div>
+  </main>
+  <footer class="envoltura">REPREMERC · Presentación del producto y guía de uso</footer>
+</body>
 </html>
