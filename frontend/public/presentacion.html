@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es-HN">
 <head>
   <meta charset="utf-8">
@@ -40,7 +40,7 @@
     .panel p, .panel li { color: var(--muted); }
     figure { margin: 0; min-width: 0; }
     .panel figure { margin-top: 1.15rem; }
-    figure svg { display: block; width: 100%; height: auto; }
+    figure img { display: block; width: 100%; height: auto; }
     figcaption { margin-top: .45rem; font-size: .83rem; color: var(--muted); }
     .hero figcaption { color: #d1dae3; }
     .modulos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; margin-top: 1rem; }
@@ -74,21 +74,8 @@
         </div>
       </div>
       <figure>
-        <svg viewBox="0 0 480 324" role="img" aria-labelledby="visual-expediente">
-          <title id="visual-expediente">Ilustración de un expediente de ejemplo con estado e historial</title>
-          <rect width="480" height="324" rx="16" fill="#22374e"/>
-          <rect x="24" y="24" width="432" height="276" rx="14" fill="#fffaf0"/>
-          <path d="M24 74h432" stroke="#e2d9c9"/>
-          <circle cx="48" cy="49" r="5" fill="#ad7940"/><circle cx="64" cy="49" r="5" fill="#d0b17e"/>
-          <text x="83" y="54" font-family="system-ui" font-size="14" fill="#4f5d6a">Seguimiento de demandas</text>
-          <text x="48" y="113" font-family="Georgia" font-size="30" fill="#13243a">Expediente de ejemplo</text>
-          <rect x="48" y="132" width="106" height="30" rx="7" fill="#eee5d5"/>
-          <text x="63" y="152" font-family="system-ui" font-size="14" fill="#654417">En trámite</text>
-          <path d="M54 182v77" stroke="#ad7940" stroke-width="2"/>
-          <circle cx="54" cy="197" r="5" fill="#ad7940"/><circle cx="54" cy="249" r="5" fill="#ad7940"/>
-          <text x="72" y="201" font-family="system-ui" font-size="16" fill="#13243a">Se registró una actualización</text>
-          <text x="72" y="253" font-family="system-ui" font-size="16" fill="#13243a">Se creó el seguimiento</text>
-        </svg>
+        <img width="480" height="324" alt="Ilustración de un expediente de ejemplo con estado e historial"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgMzI0Ij4KICAgICAgICAgIDxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iMzI0IiByeD0iMTYiIGZpbGw9IiMyMjM3NGUiLz4KICAgICAgICAgIDxyZWN0IHg9IjI0IiB5PSIyNCIgd2lkdGg9IjQzMiIgaGVpZ2h0PSIyNzYiIHJ4PSIxNCIgZmlsbD0iI2ZmZmFmMCIvPgogICAgICAgICAgPHBhdGggZD0iTTI0IDc0aDQzMiIgc3Ryb2tlPSIjZTJkOWM5Ii8+CiAgICAgICAgICA8Y2lyY2xlIGN4PSI0OCIgY3k9IjQ5IiByPSI1IiBmaWxsPSIjYWQ3OTQwIi8+PGNpcmNsZSBjeD0iNjQiIGN5PSI0OSIgcj0iNSIgZmlsbD0iI2QwYjE3ZSIvPgogICAgICAgICAgPHRleHQgeD0iODMiIHk9IjU0IiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXNpemU9IjE0IiBmaWxsPSIjNGY1ZDZhIj5TZWd1aW1pZW50byBkZSBkZW1hbmRhczwvdGV4dD4KICAgICAgICAgIDx0ZXh0IHg9IjQ4IiB5PSIxMTMiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMTMyNDNhIj5FeHBlZGllbnRlIGRlIGVqZW1wbG88L3RleHQ+CiAgICAgICAgICA8cmVjdCB4PSI0OCIgeT0iMTMyIiB3aWR0aD0iMTA2IiBoZWlnaHQ9IjMwIiByeD0iNyIgZmlsbD0iI2VlZTVkNSIvPgogICAgICAgICAgPHRleHQgeD0iNjMiIHk9IjE1MiIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzY1NDQxNyI+RW4gdHLDoW1pdGU8L3RleHQ+CiAgICAgICAgICA8cGF0aCBkPSJNNTQgMTgydjc3IiBzdHJva2U9IiNhZDc5NDAiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICAgICAgPGNpcmNsZSBjeD0iNTQiIGN5PSIxOTciIHI9IjUiIGZpbGw9IiNhZDc5NDAiLz48Y2lyY2xlIGN4PSI1NCIgY3k9IjI0OSIgcj0iNSIgZmlsbD0iI2FkNzk0MCIvPgogICAgICAgICAgPHRleHQgeD0iNzIiIHk9IjIwMSIgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzEzMjQzYSI+U2UgcmVnaXN0csOzIHVuYSBhY3R1YWxpemFjacOzbjwvdGV4dD4KICAgICAgICAgIDx0ZXh0IHg9IjcyIiB5PSIyNTMiIGZvbnQtZmFtaWx5PSJzeXN0ZW0tdWkiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiMxMzI0M2EiPlNlIGNyZcOzIGVsIHNlZ3VpbWllbnRvPC90ZXh0PgogICAgICAgIDwvc3ZnPg==">
         <figcaption>Ilustración del flujo de expediente con datos ficticios.</figcaption>
       </figure>
     </div>
@@ -132,18 +119,8 @@
         <p>Las vistas y formularios de Vue reciben las acciones del usuario. Los servicios de datos preparan las consultas y llaman a Supabase con la sesión de la cuenta. PostgreSQL guarda la información y aplica las relaciones, validaciones y políticas de seguridad por filas. El control de permisos se aplica en la base de datos.</p>
         <p>El historial usa una función de PostgreSQL para actualizar el estado y agregar el comentario en una transacción. Esto evita un cambio de estado sin su comentario cuando falla una de las operaciones.</p>
         <figure>
-          <svg viewBox="0 0 440 118" role="img" aria-labelledby="visual-arquitectura">
-            <title id="visual-arquitectura">El navegador Vue se conecta a Supabase, que consulta PostgreSQL</title>
-            <rect x="2" y="27" width="122" height="64" rx="10" fill="#13243a"/>
-            <rect x="159" y="27" width="122" height="64" rx="10" fill="#eee5d5"/>
-            <rect x="316" y="27" width="122" height="64" rx="10" fill="#13243a"/>
-            <path d="M126 59h26m-7-6 7 6-7 6m138-6h26m-7-6 7 6-7 6" fill="none" stroke="#8f622b" stroke-width="2"/>
-            <g font-family="system-ui" font-size="16" text-anchor="middle">
-              <text x="63" y="64" fill="#fffaf0">Vue</text>
-              <text x="220" y="64" fill="#13243a">Supabase</text>
-              <text x="377" y="64" fill="#fffaf0">PostgreSQL</text>
-            </g>
-          </svg>
+          <img width="440" height="118" alt="El navegador Vue se conecta a Supabase, que consulta PostgreSQL"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NDAgMTE4Ij4KICAgICAgICAgICAgPHJlY3QgeD0iMiIgeT0iMjciIHdpZHRoPSIxMjIiIGhlaWdodD0iNjQiIHJ4PSIxMCIgZmlsbD0iIzEzMjQzYSIvPgogICAgICAgICAgICA8cmVjdCB4PSIxNTkiIHk9IjI3IiB3aWR0aD0iMTIyIiBoZWlnaHQ9IjY0IiByeD0iMTAiIGZpbGw9IiNlZWU1ZDUiLz4KICAgICAgICAgICAgPHJlY3QgeD0iMzE2IiB5PSIyNyIgd2lkdGg9IjEyMiIgaGVpZ2h0PSI2NCIgcng9IjEwIiBmaWxsPSIjMTMyNDNhIi8+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik0xMjYgNTloMjZtLTctNiA3IDYtNyA2bTEzOC02aDI2bS03LTYgNyA2LTcgNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGY2MjJiIiBzdHJva2Utd2lkdGg9IjIiLz4KICAgICAgICAgICAgPGcgZm9udC1mYW1pbHk9InN5c3RlbS11aSIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+CiAgICAgICAgICAgICAgPHRleHQgeD0iNjMiIHk9IjY0IiBmaWxsPSIjZmZmYWYwIj5WdWU8L3RleHQ+CiAgICAgICAgICAgICAgPHRleHQgeD0iMjIwIiB5PSI2NCIgZmlsbD0iIzEzMjQzYSI+U3VwYWJhc2U8L3RleHQ+CiAgICAgICAgICAgICAgPHRleHQgeD0iMzc3IiB5PSI2NCIgZmlsbD0iI2ZmZmFmMCI+UG9zdGdyZVNRTDwvdGV4dD4KICAgICAgICAgICAgPC9nPgogICAgICAgICAgPC9zdmc+">
           <figcaption>La aplicación consulta Supabase; PostgreSQL aplica las reglas de datos.</figcaption>
         </figure>
       </section>
@@ -158,16 +135,8 @@
     <section class="panel" id="manual">
       <h2>Manual de uso paso a paso</h2>
       <figure>
-        <svg viewBox="0 0 630 82" role="img" aria-labelledby="visual-flujo">
-          <title id="visual-flujo">Secuencia de trabajo: ingresar, buscar cliente, abrir seguimiento y registrar comentario</title>
-          <rect width="630" height="82" rx="10" fill="#eee5d5"/>
-          <path d="M75 26h480" stroke="#ad7940" stroke-width="2"/>
-          <g fill="#13243a"><circle cx="75" cy="26" r="12"/><circle cx="235" cy="26" r="12"/><circle cx="395" cy="26" r="12"/><circle cx="555" cy="26" r="12"/></g>
-          <g fill="#13243a" font-family="system-ui" font-size="16" text-anchor="middle">
-            <text x="75" y="62">Ingresar</text><text x="235" y="62">Buscar cliente</text>
-            <text x="395" y="62">Abrir seguimiento</text><text x="555" y="62">Comentar</text>
-          </g>
-        </svg>
+        <img width="630" height="82" alt="Secuencia de trabajo: ingresar, buscar cliente, abrir seguimiento y registrar comentario"
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MzAgODIiPgogICAgICAgICAgPHJlY3Qgd2lkdGg9IjYzMCIgaGVpZ2h0PSI4MiIgcng9IjEwIiBmaWxsPSIjZWVlNWQ1Ii8+CiAgICAgICAgICA8cGF0aCBkPSJNNzUgMjZoNDgwIiBzdHJva2U9IiNhZDc5NDAiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgICAgICAgPGcgZmlsbD0iIzEzMjQzYSI+PGNpcmNsZSBjeD0iNzUiIGN5PSIyNiIgcj0iMTIiLz48Y2lyY2xlIGN4PSIyMzUiIGN5PSIyNiIgcj0iMTIiLz48Y2lyY2xlIGN4PSIzOTUiIGN5PSIyNiIgcj0iMTIiLz48Y2lyY2xlIGN4PSI1NTUiIGN5PSIyNiIgcj0iMTIiLz48L2c+CiAgICAgICAgICA8ZyBmaWxsPSIjMTMyNDNhIiBmb250LWZhbWlseT0ic3lzdGVtLXVpIiBmb250LXNpemU9IjE2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4KICAgICAgICAgICAgPHRleHQgeD0iNzUiIHk9IjYyIj5JbmdyZXNhcjwvdGV4dD48dGV4dCB4PSIyMzUiIHk9IjYyIj5CdXNjYXIgY2xpZW50ZTwvdGV4dD4KICAgICAgICAgICAgPHRleHQgeD0iMzk1IiB5PSI2MiI+QWJyaXIgc2VndWltaWVudG88L3RleHQ+PHRleHQgeD0iNTU1IiB5PSI2MiI+Q29tZW50YXI8L3RleHQ+CiAgICAgICAgICA8L2c+CiAgICAgICAgPC9zdmc+">
         <figcaption>Recorrido habitual desde el acceso hasta la actualización del expediente.</figcaption>
       </figure>
       <ol>
