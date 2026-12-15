@@ -22,6 +22,9 @@ defineProps({ title: String, description: String })
   border-radius: .6rem;
   background: #fff;
 }
-.section-panel :slotted(p) { color: var(--muted); margin: .5rem 0 0; line-height: 1.5; }
-.section-panel :slotted(h2) { margin: 0; }
+</style>
+
+<style>
+.section-panel > p { color: var(--muted); margin: .5rem 0 0; line-height: 1.5; }
+.section-panel > h2 { margin: 0; }
 </style>

@@ -80,8 +80,8 @@ async function cargarHistorial(destino = pagina.value) {
 }
 
 onMounted(() => {
-  cargarDatos()
-  cargarHistorial()
+  void cargarDatos()
+  void cargarHistorial()
 })
 
 async function guardar() {

@@ -43,7 +43,7 @@ async function cargar() {
 
 onMounted(() => {
   modal.value.showModal()
-  cargar()
+  void cargar()
 })
 onBeforeUnmount(() => {
   confirmacion.value?.close()
