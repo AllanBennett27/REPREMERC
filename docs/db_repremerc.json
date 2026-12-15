@@ -1,0 +1,528 @@
+{
+  "generado_at": "2026-12-15T02:02:41Z",
+  "motor": "postgres",
+  "tablas": [
+    {
+      "nombre": "Ciudades",
+      "filas": 298,
+      "columnas": [
+        {
+          "nombre": "id_ciudad",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "character varying(150)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "id_depto",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "Ciudades_pkey",
+        "ciudades_departamento_descripcion_unique"
+      ],
+      "relaciones": [
+        {
+          "columna": "id_depto",
+          "referencia": "Departamentos.id_depto"
+        }
+      ],
+      "politicas_rls": [
+        "catalogos_crear",
+        "catalogos_editar",
+        "catalogos_eliminar",
+        "catalogos_ver"
+      ]
+    },
+    {
+      "nombre": "Clientes",
+      "filas": 5,
+      "columnas": [
+        {
+          "nombre": "id_cliente",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "codigo_cliente",
+          "tipo": "character varying(50)",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "DNI",
+          "tipo": "character varying(15)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "NombreCompleto",
+          "tipo": "character varying(200)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Telefono",
+          "tipo": "character varying(30)",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "Direccion",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "Cuantia",
+          "tipo": "numeric(15,2)",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "id_proveedor",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "id_ciudad",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "Clientes_pkey",
+        "clientes_id_ciudad_idx",
+        "clientes_proveedor_idx"
+      ],
+      "relaciones": [
+        {
+          "columna": "id_ciudad",
+          "referencia": "Ciudades.id_ciudad"
+        },
+        {
+          "columna": "id_proveedor",
+          "referencia": "Proveedores.id_proveedor"
+        }
+      ],
+      "politicas_rls": [
+        "clientes_crear",
+        "clientes_editar",
+        "clientes_eliminar",
+        "clientes_ver"
+      ]
+    },
+    {
+      "nombre": "Departamentos",
+      "filas": 18,
+      "columnas": [
+        {
+          "nombre": "id_depto",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "character varying",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "Departamentos_pkey"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "catalogos_crear",
+        "catalogos_editar",
+        "catalogos_eliminar",
+        "catalogos_ver"
+      ]
+    },
+    {
+      "nombre": "HistorialDemanda",
+      "filas": 7,
+      "columnas": [
+        {
+          "nombre": "id_historial_demanda",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "id_seguimiento_demanda",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Comentario",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "HistorialDemanda_pkey",
+        "historial_demanda_seguimiento_fecha_idx"
+      ],
+      "relaciones": [
+        {
+          "columna": "id_seguimiento_demanda",
+          "referencia": "SeguimientoDemanda.id_seguimiento_demanda"
+        }
+      ],
+      "politicas_rls": [
+        "historial_demanda_comentar",
+        "historial_demanda_ver"
+      ]
+    },
+    {
+      "nombre": "Permisos",
+      "filas": 11,
+      "columnas": [
+        {
+          "nombre": "id_permiso",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "codigo",
+          "tipo": "character varying(100)",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "character varying(200)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "Permisos_codigo_key",
+        "Permisos_pkey"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "permisos_lectura",
+        "seguridad_administrar"
+      ]
+    },
+    {
+      "nombre": "Proveedores",
+      "filas": 2,
+      "columnas": [
+        {
+          "nombre": "id_proveedor",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "character varying(150)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "Proveedor_pkey"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "catalogos_crear",
+        "catalogos_editar",
+        "catalogos_eliminar",
+        "catalogos_ver"
+      ]
+    },
+    {
+      "nombre": "RolPermisos",
+      "filas": 13,
+      "columnas": [
+        {
+          "nombre": "id_rol",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "id_permiso",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "RolPermisos_pkey",
+        "rolpermisos_permiso_idx"
+      ],
+      "relaciones": [
+        {
+          "columna": "id_permiso",
+          "referencia": "Permisos.id_permiso"
+        },
+        {
+          "columna": "id_rol",
+          "referencia": "Roles.id_rol"
+        }
+      ],
+      "politicas_rls": [
+        "permisos_roles_propios",
+        "seguridad_administrar"
+      ]
+    },
+    {
+      "nombre": "Roles",
+      "filas": 3,
+      "columnas": [
+        {
+          "nombre": "id_rol",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "character varying(100)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "Roles_Descripcion_key",
+        "Roles_pkey"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "roles_lectura",
+        "seguridad_administrar"
+      ]
+    },
+    {
+      "nombre": "SeguimientoDemanda",
+      "filas": 3,
+      "columnas": [
+        {
+          "nombre": "id_seguimiento_demanda",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "id_cliente",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "id_tipo_juzgado",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "id_tipo_demanda",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "id_tipo_seguimiento",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Expediente",
+          "tipo": "text",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Juez",
+          "tipo": "text",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "FechaPresentacion",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "SeguimientoDemanda_pkey",
+        "seguimiento_demanda_cliente_idx",
+        "seguimiento_demanda_tipo_demanda_idx",
+        "seguimiento_demanda_tipo_juzgado_idx",
+        "seguimiento_demanda_tipo_seguimiento_idx"
+      ],
+      "relaciones": [
+        {
+          "columna": "id_cliente",
+          "referencia": "Clientes.id_cliente"
+        },
+        {
+          "columna": "id_tipo_demanda",
+          "referencia": "TipoDemanda.id_tipo_demanda"
+        },
+        {
+          "columna": "id_tipo_juzgado",
+          "referencia": "TipoJuzgado.id_tipo_juzgado"
+        },
+        {
+          "columna": "id_tipo_seguimiento",
+          "referencia": "TipoSeguimiento.id_tipo_seguimiento"
+        }
+      ],
+      "politicas_rls": [
+        "seguimientos_crear",
+        "seguimientos_editar",
+        "seguimientos_eliminar",
+        "seguimientos_ver"
+      ]
+    },
+    {
+      "nombre": "TipoDemanda",
+      "filas": 2,
+      "columnas": [
+        {
+          "nombre": "id_tipo_demanda",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "character varying(150)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "TipoDemanda_pkey"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "catalogos_crear",
+        "catalogos_editar",
+        "catalogos_eliminar",
+        "catalogos_ver"
+      ]
+    },
+    {
+      "nombre": "TipoJuzgado",
+      "filas": 3,
+      "columnas": [
+        {
+          "nombre": "id_tipo_juzgado",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "character varying(150)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "TipoJuzgado_pkey"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "catalogos_crear",
+        "catalogos_editar",
+        "catalogos_eliminar",
+        "catalogos_ver"
+      ]
+    },
+    {
+      "nombre": "TipoSeguimiento",
+      "filas": 5,
+      "columnas": [
+        {
+          "nombre": "id_tipo_seguimiento",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "character varying(150)",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "TipoSeguimiento_pkey"
+      ],
+      "relaciones": [],
+      "politicas_rls": [
+        "catalogos_crear",
+        "catalogos_editar",
+        "catalogos_eliminar",
+        "catalogos_ver"
+      ]
+    },
+    {
+      "nombre": "UsuarioRoles",
+      "filas": 1,
+      "columnas": [
+        {
+          "nombre": "id_usuario",
+          "tipo": "uuid",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "id_rol",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "UsuarioRoles_pkey",
+        "usuarioroles_rol_idx"
+      ],
+      "relaciones": [
+        {
+          "columna": "id_rol",
+          "referencia": "Roles.id_rol"
+        },
+        {
+          "columna": "id_usuario",
+          "referencia": "auth.users.id"
+        }
+      ],
+      "politicas_rls": [
+        "roles_propios",
+        "seguridad_administrar"
+      ]
+    }
+  ]
+}
